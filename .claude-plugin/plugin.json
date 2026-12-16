@@ -1,0 +1,7 @@
+{
+  "name": "predictable-dialogs",
+  "version": "0.1.0",
+  "description": "Predictable Dialogs MCP tools and skills",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "predictable-dialogs": {
+      "type": "http",
+      "url": "http://localhost:8001/mcp/pd"
+    }
+  }
+}
+
