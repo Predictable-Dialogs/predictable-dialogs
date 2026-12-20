@@ -151,3 +151,48 @@ Call `remove_files_from_mcp_server_knowledge`.
 Check `ok` even on HTTP 200. Report `removedFileIds` and `failedFileIds` separately using the filenames from the original listing. Successful removals remain in effect. Retry only IDs in `failedFileIds`. A 404 means no files were removed by that request.
 
 Call `get_tool` again to verify which files remain. Report any discrepancy before retrying.
+
+## Update Knowledge metadata
+
+1. Call `get_tool` with the existing `toolId`. Verify that the type is `file_search` and the requested agent and skill or MCP server match the saved attachments. Resolve any ambiguity before updating.
+2. Send the required IDs and at least one changed field. Supply a nonblank `toolDisplayName` of up to 128 characters or a nonblank `toolDescription` explaining when to search the documents, or both. Omit unchanged fields. Use the separate file actions to manage documents.
+3. Call `get_tool` again with the same `toolId`. Verify the requested changes and confirm that omitted metadata kept its saved value.
+
+### Change only the display name on an agent skill
+
+Call `update_knowledge_meta_on_agent` with `agentId`, `skillId` and `toolId` plus the change.
+
+```json
+{
+  "agentId": "<agentId>",
+  "skillId": "<skillId>",
+  "toolId": "<toolId>",
+  "toolDisplayName": "Refund policy"
+}
+```
+
+### Change only the description on an MCP server
+
+Call `update_knowledge_meta_on_mcp_server` with `mcpServerId` and `toolId` plus the change.
+
+```json
+{
+  "mcpServerId": "<mcpServerId>",
+  "toolId": "<toolId>",
+  "toolDescription": "Search this knowledge base when customers ask about refunds, exchanges or cancellations."
+}
+```
+
+### Change both fields together
+
+Both actions accept both fields in one call. This example uses `update_knowledge_meta_on_agent`.
+
+```json
+{
+  "agentId": "<agentId>",
+  "skillId": "<skillId>",
+  "toolId": "<toolId>",
+  "toolDisplayName": "Refund policy",
+  "toolDescription": "Search this knowledge base when customers ask about refunds, exchanges or cancellations."
+}
+```

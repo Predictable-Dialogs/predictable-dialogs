@@ -33,3 +33,7 @@ For a file removal request, verify that the saved tool type is `file_search` and
 # Update a Website UI tool on an agent
 
 For `website_payload`, verify the agent skill attachment with `get_tool`. Follow [Update a saved Website UI tool](../add-tool/references/website-ui.md#update-a-saved-website-ui-tool) to call `update_website_ui_on_agent` and verify the result. Website UI tools are supported only on agent skills.
+
+# Update Knowledge metadata
+
+For a request to rename a `file_search` tool or change its description, follow [Update Knowledge metadata](../add-tool/references/knowledge.md#update-knowledge-metadata). Use `update_knowledge_meta_on_agent` for an agent skill or `update_knowledge_meta_on_mcp_server` for an MCP server.
